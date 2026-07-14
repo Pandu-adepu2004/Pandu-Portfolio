@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adepu Venkata Pandu Ranga Chary — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0A0F1E;
+    --navy-2: #0F1730;
+    --panel: #121B36;
+    --trace: #5EEAD4;
+    --trace-dim: #2E7D6E;
+    --solder: #F2A65A;
+    --ink: #E9EEF5;
+    --ink-dim: #8B96AC;
+    --line: rgba(94,234,212,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--trace); color:var(--navy);}
+
+  /* ---------- shared ---------- */
+  .wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--trace);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px; background:var(--trace);
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  section{position:relative; padding:110px 0;}
+  a{color:inherit;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px;
+    backdrop-filter:blur(10px);
+    background:linear-gradient(to bottom, rgba(10,15,30,0.85), rgba(10,15,30,0));
+  }
+  nav .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px; color:var(--trace); letter-spacing:0.05em;
+  }
+  nav ul{list-style:none; display:flex; gap:28px;}
+  nav a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; text-decoration:none; color:var(--ink-dim);
+    text-transform:uppercase; letter-spacing:0.08em;
+    transition:color .2s;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--trace);}
+
+  /* ---------- hero ---------- */
+  #hero{
+    height:100vh; min-height:680px;
+    display:flex; align-items:center;
+    padding:0;
+    border-bottom:1px solid var(--line);
+  }
+  #hero-canvas{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:0.9;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    width:100%;
+  }
+  .hero-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:var(--solder); letter-spacing:0.1em;
+    text-transform:uppercase; margin-bottom:22px;
+    display:inline-block;
+    border:1px solid rgba(242,166,90,0.35);
+    padding:6px 12px;
+    border-radius:2px;
+  }
+  .hero-inner h1{
+    font-size:clamp(38px, 6.4vw, 74px);
+    line-height:1.03;
+    color:var(--ink);
+    max-width:900px;
+  }
+  .hero-inner h1 span{color:var(--trace);}
+  .hero-sub{
+    margin-top:26px;
+    max-width:560px;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--ink-dim);
+  }
+  .hero-cta{
+    margin-top:38px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:13px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:all .2s;
+  }
+  .btn-primary{background:var(--trace); color:var(--navy); font-weight:600;}
+  .btn-primary:hover{background:#8FF3E2;}
+  .btn-outline{border:1px solid var(--line); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--trace); color:var(--trace);}
+
+  .scroll-hint{
+    position:absolute; bottom:34px; left:32px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:var(--ink-dim); letter-spacing:0.1em;
+    display:flex; align-items:center; gap:10px;
+    z-index:2;
+  }
+  .scroll-hint .bar{width:1px; height:34px; background:linear-gradient(var(--trace), transparent); animation:pulse-bar 2s infinite;}
+  @keyframes pulse-bar{0%,100%{opacity:.3} 50%{opacity:1}}
+
+  /* ---------- section headers ---------- */
+  .sec-head{margin-bottom:56px;}
+  .sec-head h2{font-size:clamp(26px,3.6vw,38px); margin-top:14px;}
+
+  /* ---------- about / trace divider ---------- */
+  .trace-rule{
+    height:1px;
+    background:repeating-linear-gradient(to right, var(--trace-dim) 0 6px, transparent 6px 12px);
+    margin:0 0 90px 0;
+  }
+  .about-grid{
+    display:grid; grid-template-columns: 1.2fr 1fr; gap:60px;
+  }
+  .about-text p{color:var(--ink-dim); line-height:1.8; font-size:15.5px; margin-bottom:16px;}
+  .about-text strong{color:var(--ink); font-weight:600;}
+  .stat-card{
+    border:1px solid var(--line); border-radius:4px; padding:22px;
+    background:var(--panel);
+    margin-bottom:14px;
+  }
+  .stat-card .num{font-family:'Space Grotesk',sans-serif; font-size:30px; color:var(--trace); font-weight:700;}
+  .stat-card .label{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px;}
+
+  /* ---------- skills / circuit board ---------- */
+  #skills{background:var(--navy-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .board{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:
+      linear-gradient(var(--panel), var(--panel));
+    padding:44px;
+  }
+  .board::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:28px 28px;
+    opacity:0.35;
+    pointer-events:none;
+    border-radius:6px;
+  }
+  .chip-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px,1fr));
+    gap:20px;
+  }
+  .chip{
+    border:1px solid var(--line);
+    background:rgba(10,15,30,0.6);
+    border-radius:4px;
+    padding:20px;
+    position:relative;
+  }
+  .chip::before, .chip::after{
+    content:""; position:absolute; width:14px; height:2px; background:var(--solder);
+    top:50%;
+  }
+  .chip::before{left:-14px;}
+  .chip::after{right:-14px;}
+  .chip .cat{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--solder);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;
+  }
+  .chip .items{color:var(--ink); font-size:14.5px; line-height:1.7;}
+
+  /* ---------- projects ---------- */
+  .proj-list{display:flex; flex-direction:column; gap:2px;}
+  .proj{
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:32px;
+    background:var(--panel);
+    margin-bottom:18px;
+    transition:border-color .25s, transform .25s;
+  }
+  .proj:hover{border-color:var(--trace); transform:translateX(4px);}
+  .proj-top{display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap;}
+  .proj h3{font-size:21px; color:var(--ink);}
+  .proj-stack{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--trace);
+    letter-spacing:0.04em;
+  }
+  .proj p{color:var(--ink-dim); line-height:1.75; font-size:14.5px; margin-top:14px; max-width:760px;}
+
+  /* ---------- education timeline ---------- */
+  .timeline{position:relative; padding-left:34px;}
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--trace-dim), transparent);
+  }
+  .t-item{position:relative; margin-bottom:44px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-item::before{
+    content:""; position:absolute; left:-34px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--navy); border:2px solid var(--trace);
+  }
+  .t-year{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--solder); letter-spacing:0.06em;}
+  .t-item h3{font-size:18px; margin-top:6px; color:var(--ink);}
+  .t-item .t-sub{color:var(--ink-dim); font-size:14px; margin-top:4px;}
+
+  /* ---------- certifications ---------- */
+  .cert-row{
+    display:flex; align-items:center; justify-content:space-between;
+    border:1px solid var(--line); border-radius:4px;
+    padding:22px 26px; background:var(--panel);
+    flex-wrap:wrap; gap:10px;
+  }
+  .cert-row .name{font-size:16px; color:var(--ink); font-weight:500;}
+  .cert-row .meta{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-dim);}
+
+  /* ---------- contact ---------- */
+  #contact{text-align:center; border-top:1px solid var(--line);}
+  #contact h2{font-size:clamp(28px,5vw,48px); max-width:620px; margin:18px auto 0;}
+  .contact-links{
+    margin-top:44px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
+  }
+  footer{
+    padding:30px 32px; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-dim);
+    border-top:1px solid var(--line);
+  }
+
+  @media (max-width:820px){
+    .about-grid{grid-template-columns:1fr;}
+    nav ul{display:none;}
+    .board{padding:26px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scroll-hint .bar{animation:none;}
+    * {scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">A.V.PANDU_RANGA_CHARY</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="wrap hero-inner">
+    <div class="hero-tag">Open to relocation · Hyderabad, Telangana</div>
+    <h1>Adepu Venkata Pandu Ranga Chary<br><span>Python Full Stack Developer</span></h1>
+    <p class="hero-sub">Trainee developer building scalable, user-friendly applications at the intersection of software and hardware — from IoT sensor networks to full-stack web systems. Grounded in electronics, trained in code.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="bar"></div>SCROLL</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">01 / About</div>
+      <h2>From circuits to code</h2>
+    </div>
+    <div class="trace-rule"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>Motivated and detail-oriented</strong> Python Full Stack Developer trainee with hands-on experience across Python, HTML, CSS, JavaScript, MySQL, and web application development.</p>
+        <p>A strong grounding in front-end and back-end technologies, database management, and software development principles — paired with an Electronics and Communication Engineering background that shapes how systems are built: sensor to server, signal to interface.</p>
+        <p>Passionate about building scalable, user-friendly applications, solving real-world problems, and continuously learning new technologies. Seeking an entry-level software developer role to contribute and grow in a professional environment.</p>
+      </div>
+      <div>
+        <div class="stat-card"><div class="num">8.69</div><div class="label">CGPA · B.Tech ECE, 2026</div></div>
+        <div class="stat-card"><div class="num">2</div><div class="label">Featured builds — ML/IoT & Retail Systems</div></div>
+        <div class="stat-card"><div class="num">EN / TE</div><div class="label">Languages spoken</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">02 / Skills</div>
+      <h2>The stack, laid out like a board</h2>
+    </div>
+    <div class="board">
+      <div class="chip-grid">
+        <div class="chip"><div class="cat">Languages</div><div class="items">Python, JavaScript</div></div>
+        <div class="chip"><div class="cat">Web / Frontend</div><div class="items">HTML, CSS</div></div>
+        <div class="chip"><div class="cat">Frameworks</div><div class="items">Django</div></div>
+        <div class="chip"><div class="cat">Databases</div><div class="items">SQL, MySQL</div></div>
+        <div class="chip"><div class="cat">Tools</div><div class="items">Git, GitHub</div></div>
+        <div class="chip"><div class="cat">Core CS</div><div class="items">Data Structures, OOP Concepts, DBMS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">03 / Projects</div>
+      <h2>Built and shipped</h2>
+    </div>
+    <div class="proj-list">
+      <div class="proj">
+        <div class="proj-top">
+          <h3>Smart Irrigation System Using Machine Learning</h3>
+          <div class="proj-stack">KNN · ANN · SVM · MATLAB · Python · Arduino</div>
+        </div>
+        <p>An IoT-based irrigation management system that optimizes water usage in agriculture. Soil moisture, temperature, humidity, pH, and light sensors feed real-time field data into an ML model that predicts irrigation needs and automates water supply — improving efficiency through live monitoring and data-driven control.</p>
+      </div>
+      <div class="proj">
+        <div class="proj-top">
+          <h3>Vegetable Management System</h3>
+          <div class="proj-stack">Python</div>
+        </div>
+        <p>A retail inventory and billing system with separate owner and customer modules, covering inventory management, a shopping cart, billing, and stock updates. Generates sales reports, profit analysis, and customer records using core Python data structures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">04 / Education</div>
+      <h2>Timeline</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-year">2026</div>
+        <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+        <div class="t-sub">Usha Rama College of Engineering and Technology · CGPA 8.69</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2022</div>
+        <h3>Intermediate (Class XII)</h3>
+        <div class="t-sub">Sri Nidhi Juniour College · 73%</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2020</div>
+        <h3>Secondary School (Class X)</h3>
+        <div class="t-sub">Sri Chaitanya School · 100%</div>
+      </div>
+    </div>
+
+    <div style="margin-top:70px;">
+      <div class="eyebrow" style="margin-bottom:20px;">Certification</div>
+      <div class="cert-row">
+        <div class="name">Artificial Intelligence &amp; Machine Learning</div>
+        <div class="meta">APSSDC · 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">05 / Contact</div>
+    <h2>Let's build something together.</h2>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:panduyt00@gmail.com">panduyt00@gmail.com</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/venkata-pandu-ranga-chary-adepu-604205390" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/Pandu-adepu2004" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-outline" href="tel:+916281003093">+91 6281003093</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Adepu Venkata Pandu Ranga Chary · Hyderabad, Telangana</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const heroSection = document.getElementById('hero');
+  let width = window.innerWidth, height = heroSection.offsetHeight;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, width/height, 0.1, 1000);
+  camera.position.set(0, 0, 34);
+
+  const renderer = new THREE.WebGLRenderer({canvas: canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(width, height);
+
+  // ---- Node network (sensor mesh) ----
+  const NODE_COUNT = 90;
+  const RADIUS = 16;
+  const nodes = [];
+  const nodeGeo = new THREE.SphereGeometry(0.16, 8, 8);
+  const nodeMatMain = new THREE.MeshBasicMaterial({color:0x5EEAD4});
+  const nodeMatAccent = new THREE.MeshBasicMaterial({color:0xF2A65A});
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  for(let i=0;i<NODE_COUNT;i++){
+    const phi = Math.acos(-1 + (2*i)/NODE_COUNT);
+    const theta = Math.sqrt(NODE_COUNT * Math.PI) * phi;
+    const x = RADIUS * Math.cos(theta) * Math.sin(phi);
+    const y = RADIUS * Math.sin(theta) * Math.sin(phi);
+    const z = RADIUS * Math.cos(phi);
+    const isAccent = Math.random() < 0.12;
+    const mesh = new THREE.Mesh(nodeGeo, isAccent ? nodeMatAccent : nodeMatMain);
+    mesh.position.set(x,y,z);
+    mesh.userData.baseScale = isAccent ? 1.8 : 1;
+    mesh.scale.setScalar(mesh.userData.baseScale);
+    group.add(mesh);
+    nodes.push(mesh);
+  }
+
+  // connections between nearby nodes
+  const lineMat = new THREE.LineBasicMaterial({color:0x2E7D6E, transparent:true, opacity:0.5});
+  const linePositions = [];
+  const maxDist = 8.5;
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const d = nodes[i].position.distanceTo(nodes[j].position);
+      if(d < maxDist && Math.random() < 0.5){
+        linePositions.push(nodes[i].position.x, nodes[i].position.y, nodes[i].position.z);
+        linePositions.push(nodes[j].position.x, nodes[j].position.y, nodes[j].position.z);
+      }
+    }
+  }
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  group.add(lines);
+
+  // outer faint wireframe sphere for depth
+  const wireGeo = new THREE.IcosahedronGeometry(RADIUS + 2.4, 1);
+  const wireMat = new THREE.MeshBasicMaterial({color:0x1B2A4A, wireframe:true, transparent:true, opacity:0.35});
+  const wireSphere = new THREE.Mesh(wireGeo, wireMat);
+  group.add(wireSphere);
+
+  let mouseX = 0, mouseY = 0;
+  let targetRotX = 0, targetRotY = 0;
+  window.addEventListener('mousemove', (e)=>{
+    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+    mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+    targetRotY = mouseX * 0.35;
+    targetRotX = mouseY * 0.2;
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let clock = new THREE.Clock();
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    if(!reduceMotion){
+      group.rotation.y += 0.0016;
+      group.rotation.x += (targetRotX - group.rotation.x) * 0.02;
+      group.rotation.y += (targetRotY * 0.02);
+      wireSphere.rotation.y -= 0.0009;
+
+      nodes.forEach((n, idx)=>{
+        const pulse = Math.sin(t*1.4 + idx) * 0.15 + 1;
+        n.scale.setScalar(n.userData.baseScale * pulse);
+      });
+    }
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  function onResize(){
+    width = window.innerWidth;
+    height = heroSection.offsetHeight;
+    camera.aspect = width/height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  }
+  window.addEventListener('resize', onResize);
+})();
+</script>
+</body>
+</html>
